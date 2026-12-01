@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The page cannot send data anywhere: connect-src and form-action are 'none'. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Unpin: check a photo before you post it</title>
+  <meta name="description" content="See the hidden details in a photo (location, time, device, owner name, hidden previews) and save a clean copy. Runs entirely on your device.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the photo check</a>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="mark" href="./" aria-label="Unpin home">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2.5c-3.9 0-7 3-7 6.9 0 5 7 12.1 7 12.1s7-7.1 7-12.1c0-3.9-3.1-6.9-7-6.9z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4 20 20 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <span>Unpin</span>
+      </a>
+      <span class="top-note">Works offline. Nothing is uploaded.</span>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap">
+      <p class="eyebrow">Photo privacy check</p>
+      <h1>See what your photo tells a stranger. Remove it before you post.</h1>
+      <p class="lede">A photo file can carry more than the picture: where it was taken, when, on which phone, an owner's name, even a preview of the part you cropped out. Unpin reads those details, explains them in plain words, and saves a clean copy. It all happens on this device.</p>
+
+      <div class="drop" id="drop">
+        <input type="file" id="file" class="visually-hidden" multiple accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif">
+        <label for="file" class="btn btn-primary" id="chooseLabel">Choose photos</label>
+        <p class="drop-hint">or drop them here. JPEG, PNG and WebP can be cleaned; HEIC can be checked.</p>
+      </div>
+
+      <div class="samples" aria-labelledby="samplesTitle">
+        <p id="samplesTitle" class="samples-title">No photo at hand? Try a synthetic sample:</p>
+        <div class="sample-row" id="sampleRow"></div>
+      </div>
+
+      <p class="privacy">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <span>Your photos never leave this device. The page has no server, and its security policy (<code>connect-src 'none'</code>) tells the browser to block any attempt to send data.</span>
+      </p>
+    </section>
+
+    <section class="wrap results" aria-labelledby="resultsTitle">
+      <div class="results-head" id="resultsHead" hidden>
+        <h2 id="resultsTitle" tabindex="-1">Your photos</h2>
+        <button type="button" class="btn btn-quiet" id="clearAll">Clear all</button>
+      </div>
+      <p class="visually-hidden" id="announce" aria-live="polite"></p>
+      <div id="results"></div>
+    </section>
+
+    <section class="wrap visible" aria-labelledby="visibleTitle">
+      <h2 id="visibleTitle">A clean file still shows what is in the picture</h2>
+      <p class="section-lede">Unpin removes hidden data. It does not look at the picture itself. Before you post, check it for:</p>
+      <ul class="checklist">
+        <li><strong>House or flat numbers</strong>, street signs, the view from a window</li>
+        <li><strong>Parcel labels</strong>, letters, bills, prescription bags</li>
+        <li><strong>School or work logos</strong>, uniforms, ID cards and lanyards</li>
+        <li><strong>Screens</strong>: open chats, maps, notifications</li>
+        <li><strong>Reflections</strong> in mirrors, windows and glasses</li>
+        <li><strong>Car number plates</strong> and keys</li>
+      </ul>
+    </section>
+
+    <section class="wrap how" aria-labelledby="howTitle">
+      <h2 id="howTitle">How Unpin works, and what it cannot do</h2>
+      <div class="how-grid">
+        <div class="how-cell">
+          <h3>Reads the file, not the picture</h3>
+          <p>Unpin parses the photo's camera data (EXIF), location (GPS), description blocks (XMP, IPTC), comments, the embedded preview image and any data stored after the end of the picture.</p>
+        </div>
+        <div class="how-cell">
+          <h3>Copies the picture byte for byte</h3>
+          <p>A JPEG is not re-compressed, so quality does not drop. Unpin keeps only what the picture needs: image data, colour profile and the rotation flag, so the photo is not shown sideways.</p>
+        </div>
+        <div class="how-cell">
+          <h3>Checks its own work</h3>
+          <p>After cleaning, Unpin reads the new copy again from scratch and shows what is left. You see the proof, not a promise.</p>
+        </div>
+        <div class="how-cell how-limits">
+          <h3>Limits</h3>
+          <ul>
+            <li>HEIC photos can be checked but not cleaned yet.</li>
+            <li>It cannot see faces, signs or text in the picture.</li>
+            <li>Some sites remove location data when you upload, but files sent as attachments, cloud links or "original quality" uploads can keep it. Unpin cannot know where you will post, so it shows what is in the file.</li>
+            <li>It is a prototype. It reduces one kind of risk; it does not make a photo safe to share by itself.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>Unpin is an open-source prototype built for SafeSpace Hacks 2026. No accounts, no analytics, no network requests. The sample photos are synthetic.</p>
+    </div>
+  </footer>
+
+  <template id="cardTpl">
+    <article class="card">
+      <header class="card-head">
+        <div>
+          <h3 class="card-name"></h3>
+          <p class="card-meta"></p>
+        </div>
+        <span class="tag card-status"></span>
+      </header>
+      <div class="card-body">
+        <figure class="preview"><img alt=""><figcaption></figcaption></figure>
+        <div class="card-main">
+          <h4 class="find-title">What a stranger could learn from this file</h4>
+          <ul class="findings"></ul>
+          <div class="actions"></div>
+          <div class="verify" hidden></div>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script src="meta.js"></script>
+  <script src="samples.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "unpin",
+  "version": "1.0.0",
+  "description": "Unpin: see the hidden details in a photo (location, time, device, owner, hidden previews) and save a clean copy, entirely in the browser.",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "samples": "python -I tools/make_samples.py",
+    "serve": "node tools/serve.mjs"
+  },
+  "engines": { "node": ">=20" },
+  "devDependencies": {
+    "playwright-core": "^1.64.1"
+  }
+}
